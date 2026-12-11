@@ -1,10 +1,14 @@
 package controller;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.cell.TreeItemPropertyValueFactory;
 import model.customer;
 
 import java.util.ArrayList;
@@ -35,13 +39,35 @@ public class customercontrollere {
         String Id = txtId.getText();
         System.out.println(Id);
 
-        String Address= txtAddress.getText();
+        String Address = txtAddress.getText();
         System.out.println(Address);
 
         customer customer = new customer(userName, City, Id, Address);
 
-        System.out.println("object created:" +customer);
+        System.out.println("object created:" + customer);
         customerArrayList.add(customer);
-        System.out.println("ArrayList:" +customerArrayList);
+        System.out.println("ArrayList:" + customerArrayList);
     }
+
+    public void btnLoadTableOnAction(ActionEvent actionEvent) {
+    loadTable();
+
+    }
+
+    private void  loadTable(){
+        colName.setCellValueFactory(new PropertyValueFactory<>("Name"));
+        colCity.setCellValueFactory(new PropertyValueFactory<>("City"));
+        ColId.setCellValueFactory(new PropertyValueFactory<>("Id"));
+        ColAddress.setCellValueFactory(new PropertyValueFactory<>("Address"));
+
+
+        ObservableList<customer>customerObservableList= FXCollections.observableArrayList();
+
+        customerArrayList.forEach(customer -> {
+            customerObservableList.add(customer);
+        });
+
+        tblcustomerview.setItems(customerObservableList);
+    }
+
 }
